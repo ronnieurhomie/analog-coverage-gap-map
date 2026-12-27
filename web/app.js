@@ -163,6 +163,7 @@ function drawPanel() {
     <p class="note">${within} of ${D.feature_names.length} measures within one standard deviation. Shape only: ground cover, soil and access are not checked.</p>
     <p class="scope-line">Moon square: ${p.status[activeKey()]?'match':'no match'} in ${esc(set.label)}. ${sampled?'The selected candidate is outside that known-site list.':''}</p>
     <details class="panel-details"><summary>Measurements, provenance and limits</summary><div class="inner">${analogCard(p.id,it)}<p class="small">Same 1.92 km square and simulated shading. ${esc(D.neighbour_pool)} Dumont Dunes is also a documented NASA test site.</p></div></details>`;
+  if (p.id === "m014" && it.id === "g00094") $("#panel .pair").insertAdjacentHTML("beforebegin", '<a class="open-lab" href="#cross-section">Explore 3D elevation profiles ↗</a>');
   $("#back-to-map").addEventListener('click',()=>$("#map").scrollIntoView({block:"center",behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
   $("#earth-choice").addEventListener('change', e=>{state.sel=e.target.value;drawPanel();$('#earth-choice').focus({preventScroll:true});});
   $("#panel").classList.remove('updated');void $("#panel").offsetWidth;$("#panel").classList.add('updated');
